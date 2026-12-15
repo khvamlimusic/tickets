@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khvamli · ხვამლი</title>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="theme-color" content="#1C2620">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&family=Noto+Sans+Georgian:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root{--deep:#1C2620;--forest:#26322A;--moss:#3F5443;--fern:#6E8565;--sage:#B8C4AA;--mist:#DCE1D2;--sand:#EDE5D6;--ink:#26221E;
+        --ok:#2F7D46;--bad:#A3302A;--warn:#B07A2A;--wa:#1F9E57}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--deep);color:var(--sand);font-family:'Noto Sans Georgian','Montserrat',Helvetica,Arial,sans-serif;font-weight:300}
+  body{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
+  body.public{padding-bottom:30px}
+  b,strong,.strong{font-weight:500}
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+  header{padding:18px 16px 8px;text-align:center}
+  header img{width:190px;max-width:60%;height:auto}
+  header .txt{font-size:24px;letter-spacing:1px}
+  h2{font-weight:300;font-size:22px;margin:18px 0 10px}
+  .muted{color:var(--sage)} .small{font-size:13px}
+  .card{background:var(--forest);border-radius:16px;padding:16px;margin:12px 0}
+  .row{display:flex;gap:10px;align-items:center}
+  .grow{flex:1;min-width:0}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:17px;font-weight:500;cursor:pointer;text-align:center;text-decoration:none}
+  .btn.main{background:var(--sand);color:var(--forest)}
+  .btn.ok{background:var(--ok);color:#fff}
+  .btn.wa{background:var(--wa);color:#fff}
+  .btn.ghost{background:transparent;color:var(--sand);border:1px solid var(--moss)}
+  .btn.small{padding:11px 12px;font-size:15px;border-radius:12px}
+  .btn:disabled{opacity:.5}
+  .btns{display:flex;gap:8px;margin-top:12px} .btns .btn{flex:1}
+  input{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:12px;border:1px solid var(--moss);background:var(--deep);color:var(--sand);margin:6px 0 12px}
+  input::placeholder{color:var(--fern)}
+  label{font-size:14px;color:var(--sage)}
+  .stepper{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+  .stepper button{width:56px;height:56px;border-radius:50%;border:1px solid var(--moss);background:var(--deep);color:var(--sand);font-size:28px}
+  .stepper .n{font-size:32px;min-width:40px;text-align:center}
+  .tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--moss);color:var(--sand);margin-top:6px}
+  .tag.warn{background:var(--warn)} .tag.bad{background:var(--bad)}
+  .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat .card{margin:0;text-align:center} .stat .big,.big{font-size:34px;font-weight:500}
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--forest);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--moss)}
+  nav button{flex:1;background:none;border:0;color:var(--sage);font:inherit;font-size:12px;padding:6px 0;border-radius:12px}
+  nav button .i{display:block;font-size:22px;margin-bottom:2px}
+  nav button.on{color:var(--sand);background:var(--moss)}
+  .hide{display:none!important}
+  .toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:488px;margin:auto;background:var(--sand);color:var(--ink);padding:14px 16px;border-radius:14px;font-size:16px;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:8}
+  .modal .sheet{background:var(--forest);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+  .result{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;color:#fff}
+  .result.ok{background:var(--ok)} .result.used,.result.invalid{background:var(--bad)}
+  .result .icon{font-size:90px;line-height:1} .result .title{font-size:34px;font-weight:500;margin:10px 0}
+  .result .who{font-size:24px} .result .btns{width:100%;max-width:420px}
+  .ticket{background:var(--sand);color:var(--forest);border-radius:20px;padding:18px;margin:16px 0;text-align:center}
+  .ticket .lab{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--fern)}
+  .ticket .nm{font-size:18px;margin-top:4px}
+  .ticket img{width:100%;max-width:300px;aspect-ratio:1;display:block;margin:12px auto;border-radius:8px}
+  .ticket .id{font-family:monospace;font-size:12px;color:var(--fern)}
+  .ev{line-height:1.6} .ev a{color:var(--sand)}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main class="wrap" id="main"></main>
+<nav id="nav" class="hide"></nav>
+<div id="toast" class="toast hide"></div>
+<div id="modal" class="modal hide"><div class="sheet" id="sheet"></div></div>
+<div id="result" class="result hide"></div>
+
+<script>
+/* Standalone page: the Google script is only called in the background (fetch, no Google cookies). */
+var API = 'https://script.google.com/macros/s/AKfycbz2mrt4vnGerJYWFYX6mwV1yAxkGPd_L-y1U9IVBhD3zIsKL31Tv0QPx2U3OWKLYHVsbA/exec';
+var QS = new URLSearchParams(location.search);
+var cleanId = function(x){ return String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24); };
+var PAGE = { mode: QS.get('o') ? 'order' : (QS.get('t') ? 'ticket' : 'staff'), ticket: cleanId(QS.get('t')), pub: null, order: null };
+var LOGO = localStorage.getItem('kh_logo') || '';
+function post(body){
+  return fetch(API, { method: 'POST', body: JSON.stringify(body) })
+    .then(function(r){ return r.json(); })
+    .then(function(x){ if (!x.ok) throw new Error(x.error || 'error'); return x.data; });
+}
+
+/* Staff-app labels (Georgian first). Drafts: the Copywriter checks these (S1). */
+var L = {
+  pinTitle: 'შესვლა · Staff', pinHint: 'შეიყვანეთ PIN', enter: 'შესვლა',
+  tabPay: 'გადახდები', tabSell: 'გაყიდვა', tabDoor: 'შესასვლელი', tabCount: 'სტატისტიკა',
+  dmTitle: 'პასუხი DM-ზე', dmHint: 'დააკოპირეთ და ჩასვით ჩატში', copy: 'კოპირება', copied: 'დაკოპირდა ✓', share: 'გაზიარება',
+  waitTitle: 'ელოდება გადახდას', waitEmpty: 'ახლა არავინ ელოდება 🙌', code: 'კოდი',
+  paid: 'თანხა მოვიდა ✓', waPay: 'WhatsApp', cancel: 'გაუქმება', reminded: 'შეხსენება გაეგზავნა', noSeats: 'ადგილები აღარ არის',
+  confirmPaid: 'ნამდვილად მოვიდა თანხა?', confirmPaidHint: 'შეამოწმეთ ბანკის აპლიკაციაში კოდი და თანხა.', yes: 'დიახ, გაგზავნე ბილეთები', no: 'არა',
+  confirmCancel: 'გავაუქმოთ ეს ჯავშანი?', yesCancel: 'დიახ, გაუქმება',
+  sentTitle: 'ბოლოს გაგზავნილი', waTix: 'ბილეთები WhatsApp-ით', resend: 'ელფოსტით ხელახლა', open: 'ბილეთები', noEmail: 'ელფოსტა არ აქვს',
+  sellTitle: 'პირდაპირი გაყიდვა', sellHint: 'ნაღდი ფული ან მეგობარი: ბილეთები მაშინვე შეიქმნება.',
+  name: 'სახელი', phone: 'WhatsApp ნომერი', email: 'ელფოსტა (არასავალდებულო)', qty: 'ბილეთები', total: 'ჯამი',
+  makeTix: 'ბილეთების შექმნა', made: 'ბილეთები მზადაა ✓', sendWa: 'WhatsApp-ით გაგზავნა', copyLink: 'ლინკის კოპირება', another: 'ახალი გაყიდვა',
+  doorTitle: 'შესასვლელი', doorHow: 'გახსენით ტელეფონის კამერა, მიმართეთ QR-ს და დააჭირეთ ლინკს. შედეგი აქ გამოჩნდება.',
+  search: 'ძებნა: სახელი, ტელეფონი ან კოდი', letIn: 'შეშვება', inside: 'შიგნით',
+  ok: 'მობრძანდით!', used: 'უკვე გამოყენებულია', invalid: 'ბილეთი არ მოიძებნა', cameIn: 'შემოვიდა', undo: 'გაუქმება', next: 'შემდეგი',
+  countTitle: 'სტატისტიკა', sold: 'გაყიდული', left: 'დარჩა', waiting: 'ელოდება გადახდას', money: 'შემოსული', of: '-დან',
+  refresh: 'განახლება', loading: 'იტვირთება…', wrongPin: 'PIN არასწორია', locked: 'ძალიან ბევრი მცდელობა. სცადეთ 10 წუთში.', err: 'შეცდომა: ',
+  staff: 'პერსონალი', staffCheck: 'პერსონალი: შეშვება', logout: 'გასვლა'
+};
+
+var pin = localStorage.getItem('kh_pin') || '';
+var D = null, tab = 'pay', sellQty = 1;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function call(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  return post({ fn: fn, args: args }).catch(function(e){
+    var m = String(e && e.message || e);
+    if (m.indexOf('WRONG_PIN') >= 0){ localStorage.removeItem('kh_pin'); pin = ''; toast(L.wrongPin); showLogin(); }
+    else if (m.indexOf('LOCKED') >= 0) toast(L.locked);
+    else toast(L.err + m);
+    throw e;
+  });
+}
+function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.remove('hide'); clearTimeout(toast.h); toast.h = setTimeout(function(){ t.classList.add('hide'); }, 3500); }
+function copy(text, btn){
+  var done = function(){ if (btn){ var o = btn.textContent; btn.textContent = L.copied; setTimeout(function(){ btn.textContent = o; }, 1600); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
+function share(text){ if (navigator.share) navigator.share({ text: text }).catch(function(){}); else copy(text); }
+function ask(title, hint, yesLabel, onYes, danger){
+  $('sheet').innerHTML = '<h2 style="margin-top:0">' + esc(title) + '</h2>' + (hint ? '<p class="muted">' + esc(hint) + '</p>' : '') +
+    '<button class="btn ' + (danger ? 'ghost' : 'ok') + '" id="mYes">' + esc(yesLabel) + '</button>' +
+    '<button class="btn ghost" id="mNo" style="margin-top:8px">' + esc(L.no) + '</button>';
+  $('modal').classList.remove('hide');
+  $('mNo').onclick = function(){ $('modal').classList.add('hide'); };
+  $('mYes').onclick = function(){ $('modal').classList.add('hide'); onYes(); };
+}
+function bind(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), function(b){ b.onclick = function(){ fn(b); }; }); }
+function qrSrc(url){ return 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=10&ecc=M&color=26322A&bgcolor=EDE5D6&data=' + encodeURIComponent(url); }
+
+function setHdr(){ $('hdr').innerHTML = LOGO ? '<img src="' + LOGO + '" alt="ხვამლი · khvamli">' : '<div class="txt">ხვამლი · khvamli</div>'; }
+setHdr();
+
+/* ───────── buyer pages ───────── */
+function showPublic(data){
+  document.body.classList.add('public');
+  if (!data){ $('main').innerHTML = '<div class="card"><p>' + esc(L.invalid) + '</p></div>'; return; }
+  var ev = data.event, h = '';
+  h += '<div class="card ev"><div class="strong" style="font-size:18px">' + esc(ev.name) + '</div><div>' + esc(ev.date) + '</div><div>' + esc(ev.venue) +
+       (ev.address ? ', ' + esc(ev.address) : '') + '</div>' + (ev.map ? '<div><a href="' + esc(ev.map) + '">📍 რუკა · Map</a></div>' : '') + '</div>';
+  h += '<p style="text-align:center">' + esc(ev.hint.ka) + (ev.hint.en ? '<br><span class="muted small">' + esc(ev.hint.en) + '</span>' : '') + '</p>';
+  data.tickets.forEach(function(t){
+    var seatKa = String(t.seat).replace(' of ', ' / ');
+    h += '<div class="ticket"><div class="lab">' + esc(ev.card.ka.replace('{seat}', seatKa)) + (ev.card.en ? ' · ' + esc(ev.card.en.replace('{seat}', t.seat)) : '') + '</div>' +
+         '<div class="nm">' + esc(data.name) + '</div><img src="' + qrSrc(t.url) + '" alt="QR"><div class="id">' + esc(t.id) + '</div></div>';
+  });
+  h += '<p class="muted small" style="text-align:center">' + esc(ev.rule.ka) + (ev.rule.en ? '<br>' + esc(ev.rule.en) : '') + '<br>' + esc(ev.contact) + '</p>';
+  if (PAGE.mode === 'ticket') h += '<button class="btn ghost" id="staffLink" style="margin-top:6px">👮 ' + esc(L.staffCheck) + '</button>';
+  $('main').innerHTML = h;
+  if ($('staffLink')) $('staffLink').onclick = function(e){ e.preventDefault(); document.body.classList.remove('public'); showLogin(); };
+}
+
+/* ───────── staff login ───────── */
+function showLogin(){
+  $('nav').classList.add('hide');
+  $('main').innerHTML = '<div class="card"><h2 style="margin-top:0">' + esc(L.pinTitle) + '</h2>' +
+    '<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="' + esc(L.pinHint) + '">' +
+    '<button class="btn main" id="go">' + esc(L.enter) + '</button></div>';
+  var go = function(){
+    var p = $('pin').value.trim(); if (!p) return;
+    $('go').disabled = true;
+    call('apiStats', p).then(function(){ pin = p; localStorage.setItem('kh_pin', p); startStaff(); }, function(){ if ($('go')) $('go').disabled = false; });
+  };
+  $('go').onclick = go;
+  $('pin').onkeydown = function(e){ if (e.key === 'Enter') go(); };
+}
+
+/* ───────── staff app ───────── */
+function startStaff(){
+  buildNav();
+  if (PAGE.mode === 'ticket' && PAGE.ticket){ var t = PAGE.ticket; PAGE.ticket = ''; tab = 'door'; go('door'); checkIn(t); return; }
+  go(tab);
+}
+function buildNav(){
+  var items = [['pay','💳',L.tabPay],['sell','➕',L.tabSell],['door','📷',L.tabDoor],['count','📊',L.tabCount]];
+  $('nav').innerHTML = items.map(function(i){ return '<button data-t="' + i[0] + '"><span class="i">' + i[1] + '</span>' + esc(i[2]) + '</button>'; }).join('');
+  $('nav').classList.remove('hide');
+  Array.prototype.forEach.call($('nav').children, function(b){ b.onclick = function(){ go(b.getAttribute('data-t')); }; });
+}
+function go(t){
+  tab = t;
+  Array.prototype.forEach.call($('nav').children, function(b){ b.classList.toggle('on', b.getAttribute('data-t') === t); });
+  window.scrollTo(0, 0);
+  if (t === 'sell') return renderSell();
+  if (t === 'door') return renderDoor();
+  $('main').innerHTML = '<p class="muted" style="text-align:center;margin-top:40px">' + esc(L.loading) + '</p>';
+  load().then(function(){ if (tab === 'pay') renderPay(); else if (tab === 'count') renderCount(); });
+}
+function load(){ return call('apiDashboard', pin).then(function(d){ D = d; return d; }); }
+
+function renderPay(){
+  var h = '';
+  h += '<div class="card"><div class="strong">' + esc(L.dmTitle) + '</div><div class="muted small">' + esc(L.dmHint) + '</div>' +
+       '<div class="btns"><button class="btn main small" id="cpDm">' + esc(L.copy) + '</button><button class="btn ghost small" id="shDm">' + esc(L.share) + '</button></div></div>';
+  h += '<h2>' + esc(L.waitTitle) + (D.waiting.length ? ' (' + D.waiting.length + ')' : '') + '</h2>';
+  if (!D.waiting.length) h += '<p class="muted">' + esc(L.waitEmpty) + '</p>';
+  D.waiting.forEach(function(w, i){
+    h += '<div class="card"><div class="strong" style="font-size:18px">' + esc(w.name) + '</div>' +
+         '<div>' + w.qty + ' × ' + D.price + ' ₾ = <b>' + w.total + ' ₾</b></div>' +
+         '<div class="muted small">' + esc(L.code) + ' <b style="color:var(--sand);font-size:17px;letter-spacing:1px">' + esc(w.ref) + '</b> · ' + esc(w.ago) + '</div>' +
+         (w.over ? '<span class="tag bad">' + esc(L.noSeats) + '</span> ' : '') + (w.reminded ? '<span class="tag">' + esc(L.reminded) + '</span>' : '') +
+         '<button class="btn ok" style="margin-top:12px" data-paid="' + i + '">' + esc(L.paid) + '</button>' +
+         '<div class="btns"><a class="btn wa small" href="' + esc(w.wa) + '" target="_blank">' + esc(L.waPay) + '</a>' +
+         '<button class="btn ghost small" data-cancel="' + i + '">' + esc(L.cancel) + '</button></div></div>';
+  });
+  if (D.sent.length) h += '<h2>' + esc(L.sentTitle) + '</h2>';
+  D.sent.forEach(function(s, i){
+    h += '<div class="card"><div class="strong">' + esc(s.name) + ' <span class="muted small">· ' + s.qty + ' · ' + esc(s.ref) + ' · ' + esc(s.ago) + '</span></div>' +
+         (s.error ? '<span class="tag bad">email error</span>' : (!s.email ? '<span class="tag warn">' + esc(L.noEmail) + '</span>' : '')) +
+         '<div class="btns"><a class="btn wa small" href="' + esc(s.wa) + '" target="_blank">' + esc(L.waTix) + '</a>' +
+         (s.email ? '<button class="btn ghost small" data-resend="' + i + '">' + esc(L.resend) + '</button>' : '<button class="btn ghost small" data-cplink="' + i + '">' + esc(L.copyLink) + '</button>') +
+         '</div></div>';
+  });
+  h += '<button class="btn ghost" id="rf" style="margin-top:10px">' + esc(L.refresh) + '</button>';
+  $('main').innerHTML = h;
+  $('cpDm').onclick = function(){ copy(D.dmReply, this); };
+  $('shDm').onclick = function(){ share(D.dmReply); };
+  $('rf').onclick = function(){ go('pay'); };
+  bind('[data-paid]', function(b){
+    var w = D.waiting[b.getAttribute('data-paid')];
+    ask(L.confirmPaid, w.name + ' · ' + w.total + ' ₾ · ' + w.ref + '. ' + L.confirmPaidHint, L.yes, function(){
+      b.disabled = true; b.textContent = L.loading;
+      call('apiMarkPaid', w.ref, pin).then(function(r){ showIssued(r); }, function(){ b.disabled = false; b.textContent = L.paid; });
+    });
+  });
+  bind('[data-cancel]', function(b){
+    var w = D.waiting[b.getAttribute('data-cancel')];
+    ask(L.confirmCancel, w.name + ' · ' + w.ref, L.yesCancel, function(){ call('apiCancel', w.ref, pin).then(function(r){ toast(r.msg); go('pay'); }); }, true);
+  });
+  bind('[data-resend]', function(b){
+    var s = D.sent[b.getAttribute('data-resend')]; b.disabled = true;
+    call('apiResend', s.ref, pin).then(function(r){ toast(r.msg); b.disabled = false; }, function(){ b.disabled = false; });
+  });
+  bind('[data-cplink]', function(b){ copy(D.sent[b.getAttribute('data-cplink')].link, b); });
+}
+
+function showIssued(r){
+  $('main').innerHTML = '<div class="card" style="text-align:center"><div style="font-size:56px">' + (r.ok ? '✅' : '⚠️') + '</div>' +
+    '<h2 style="margin-top:6px">' + esc(r.ok ? L.made : r.msg) + '</h2><p class="muted">' + esc(r.name || '') + (r.ok ? ' · ' + esc(r.msg) : '') + '</p>' +
+    (r.ok && r.link ? '<a class="btn wa" href="' + esc(r.wa) + '" target="_blank">' + esc(L.sendWa) + '</a>' +
+      '<div class="btns"><button class="btn ghost small" id="cpl">' + esc(L.copyLink) + '</button><a class="btn ghost small" href="' + esc(r.link) + '" target="_blank">' + esc(L.open) + '</a></div>' : '') +
+    '<button class="btn main" id="back" style="margin-top:16px">' + esc(tab === 'sell' ? L.another : L.tabPay) + '</button></div>';
+  if ($('cpl')) $('cpl').onclick = function(){ copy(r.link, this); };
+  $('back').onclick = function(){ go(tab); };
+}
+
+function renderSell(){
+  sellQty = 1;
+  var price = D ? D.price : 0;
+  $('main').innerHTML = '<h2>' + esc(L.sellTitle) + '</h2><p class="muted">' + esc(L.sellHint) + '</p><div class="card">' +
+    '<label>' + esc(L.name) + '</label><input id="sName" autocomplete="off">' +
+    '<label>' + esc(L.phone) + '</label><input id="sPhone" type="tel" inputmode="tel" placeholder="5XX XX XX XX">' +
+    '<label>' + esc(L.email) + '</label><input id="sEmail" type="email" inputmode="email" autocomplete="off">' +
+    '<label>' + esc(L.qty) + '</label><div class="stepper"><button id="m">−</button><div class="n" id="q">1</div><button id="p">+</button>' +
+    '<div class="grow" style="text-align:right"><span class="muted small">' + esc(L.total) + '</span><div style="font-size:24px" id="tot"></div></div></div>' +
+    '<button class="btn ok" id="mk">' + esc(L.makeTix) + '</button></div>';
+  var upd = function(){ $('q').textContent = sellQty; $('tot').textContent = price ? sellQty * price + ' ₾' : ''; };
+  $('m').onclick = function(){ if (sellQty > 1){ sellQty--; upd(); } };
+  $('p').onclick = function(){ if (sellQty < 30){ sellQty++; upd(); } };
+  upd();
+  if (!D) load().then(function(d){ price = d.price; if ($('tot')) upd(); });
+  $('mk').onclick = function(){
+    var d = { name: $('sName').value, phone: $('sPhone').value, email: $('sEmail').value, qty: sellQty };
+    if (!d.name.trim()){ toast(L.name + '?'); return; }
+    var b = this; b.disabled = true; b.textContent = L.loading;
+    call('apiSellDirect', d, pin).then(function(r){ if (r.ok) showIssued(r); else { toast(r.msg); b.disabled = false; b.textContent = L.makeTix; } },
+      function(){ b.disabled = false; b.textContent = L.makeTix; });
+  };
+}
+
+function renderDoor(){
+  $('main').innerHTML = '<h2>' + esc(L.doorTitle) + '</h2><div class="card"><p style="margin:0">📷 ' + esc(L.doorHow) + '</p></div>' +
+    '<div class="card"><input id="q" placeholder="' + esc(L.search) + '" autocomplete="off"><div id="res"></div></div>' +
+    '<p class="muted" id="ins" style="text-align:center"></p>';
+  call('apiStats', pin).then(function(s){ if ($('ins')) $('ins').textContent = L.inside + ': ' + s.inside + ' / ' + s.total; });
+  var h;
+  $('q').oninput = function(){
+    clearTimeout(h); var v = this.value;
+    h = setTimeout(function(){
+      if (v.trim().length < 2){ $('res').innerHTML = ''; return; }
+      call('apiSearch', v, pin).then(function(list){
+        $('res').innerHTML = list.map(function(t){
+          return '<div class="row" style="padding:10px 0;border-top:1px solid var(--moss)"><div class="grow"><div class="strong">' + esc(t.name) + '</div>' +
+            '<div class="muted small">' + esc(t.seat) + ' · ' + esc(t.ref) + '</div></div>' +
+            (t.at ? '<span class="tag">✓ ' + esc(t.at) + '</span>' : '<button class="btn ok small" style="width:auto" data-in="' + esc(t.id) + '">' + esc(L.letIn) + '</button>') + '</div>';
+        }).join('') || '<p class="muted">—</p>';
+        bind('[data-in]', function(b){ checkIn(b.getAttribute('data-in')); });
+      });
+    }, 350);
+  };
+}
+
+function checkIn(id){
+  var r = $('result');
+  r.className = 'result'; r.style.background = 'var(--forest)'; r.innerHTML = '<div class="title">…</div>';
+  call('apiCheckIn', id, pin).then(function(x){
+    r.style.background = '';
+    var icon = x.status === 'ok' ? '✓' : (x.status === 'used' ? '!' : '✕');
+    var title = x.status === 'ok' ? L.ok : (x.status === 'used' ? L.used : L.invalid);
+    r.className = 'result ' + x.status;
+    r.innerHTML = '<div class="icon">' + icon + '</div><div class="title">' + esc(title) + '</div>' +
+      (x.name ? '<div class="who">' + esc(x.name) + '</div><div>' + esc(x.seat) + ' · ' + esc(x.ref) + '</div>' : '') +
+      (x.status === 'used' ? '<div style="margin-top:6px">' + esc(L.cameIn) + ' ' + esc(x.at) + '</div>' : '') +
+      '<div style="margin-top:10px;opacity:.85">' + esc(L.inside) + ': ' + x.inside + ' / ' + x.total + '</div>' +
+      '<div class="btns" style="margin-top:28px">' + (x.status === 'ok' ? '<button class="btn ghost" id="un" style="color:#fff;border-color:#fff">' + esc(L.undo) + '</button>' : '') +
+      '<button class="btn main" id="nx">' + esc(L.next) + '</button></div>';
+    if ($('un')) $('un').onclick = function(){ call('apiUndo', x.id, pin).then(function(){ r.classList.add('hide'); toast(L.undo + ' ✓'); if (tab === 'door') renderDoor(); }); };
+    $('nx').onclick = function(){ r.classList.add('hide'); if (tab === 'door') renderDoor(); };
+  }, function(){ r.classList.add('hide'); });
+}
+
+function renderCount(){
+  var s = D.stats;
+  $('main').innerHTML = '<h2>' + esc(L.countTitle) + '</h2><div class="stat">' +
+    '<div class="card"><div class="big">' + s.sold + '</div><div class="muted">' + esc(L.sold) + ' (' + s.cap + esc(L.of) + ')</div></div>' +
+    '<div class="card"><div class="big">' + s.left + '</div><div class="muted">' + esc(L.left) + '</div></div>' +
+    '<div class="card"><div class="big">' + s.waitTix + '</div><div class="muted">' + esc(L.waiting) + ' (' + s.waitOrders + ')</div></div>' +
+    '<div class="card"><div class="big">' + s.inside + '</div><div class="muted">' + esc(L.inside) + '</div></div>' +
+    '</div><div class="card" style="text-align:center"><div class="big" style="font-size:30px">' + s.money + ' ₾</div><div class="muted">' + esc(L.money) + '</div></div>' +
+    '<button class="btn ghost" id="rf">' + esc(L.refresh) + '</button>' +
+    '<button class="btn ghost" id="lo" style="margin-top:8px">' + esc(L.logout) + '</button>';
+  $('rf').onclick = function(){ go('count'); };
+  $('lo').onclick = function(){ localStorage.removeItem('kh_pin'); pin = ''; showLogin(); };
+}
+
+/* ───────── start ───────── */
+function boot(){
+  if (PAGE.mode === 'order') showPublic(PAGE.order);
+  else if (PAGE.mode === 'ticket' && !pin) showPublic(PAGE.pub);
+  else if (!pin) showLogin();
+  else startStaff();
+}
+var needData = PAGE.mode === 'order' || (PAGE.mode === 'ticket' && !pin);
+if (needData) $('main').innerHTML = '<p class="muted" style="text-align:center">' + esc(L.loading) + '</p>';
+else boot();
+post({ fn: 'page', o: QS.get('o') || '', t: needData ? (QS.get('t') || '') : '', logo: !LOGO })
+  .then(function(d){
+    if (d.logo){ LOGO = d.logo; try { localStorage.setItem('kh_logo', LOGO); } catch(e){} setHdr(); }
+    if (needData){ PAGE.order = d.order; PAGE.pub = d.pub; boot(); }
+  }, function(){ if (needData){ $('main').innerHTML = '<div class="card"><p>' + esc(L.err) + 'network</p></div>'; } });
+</script>
+</body>
+</html>
