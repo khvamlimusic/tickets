@@ -54,6 +54,7 @@
   .result{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;color:#fff}
   .result.ok{background:var(--ok)} .result.used,.result.invalid{background:var(--bad)}
   .result .icon{font-size:90px;line-height:1} .result .title{font-size:34px;font-weight:500;margin:10px 0}
+  .result .group{margin-top:18px;padding:14px;border:2px solid rgba(255,255,255,.7);border-radius:14px;width:100%;max-width:420px;font-size:18px}
   .result .who{font-size:24px} .result .btns{width:100%;max-width:420px}
   .ticket{background:var(--sand);color:var(--forest);border-radius:20px;padding:18px;margin:16px 0;text-align:center}
   .ticket .lab{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--fern)}
@@ -102,7 +103,7 @@ var L = {
   ok: 'მობრძანდით!', used: 'უკვე გამოყენებულია', invalid: 'ბილეთი არ მოიძებნა', cameIn: 'შემოვიდა', undo: 'გაუქმება', next: 'შემდეგი',
   countTitle: 'სტატისტიკა', sold: 'გაყიდული', left: 'დარჩა', waiting: 'ელოდება გადახდას', money: 'შემოსული', of: '-დან',
   refresh: 'განახლება', loading: 'იტვირთება…', wrongPin: 'PIN არასწორია', locked: 'ძალიან ბევრი მცდელობა. სცადეთ 10 წუთში.', err: 'შეცდომა: ',
-  staff: 'პერსონალი', staffCheck: 'პერსონალი: შეშვება', logout: 'გასვლა'
+  letAll: 'შეუშვი ყველა', inGroup: 'ამ შეკვეთაში კიდევ', notYet: 'ჯერ არ შემოსულა', people: 'ადამიანი', tickets: 'ბილეთი', staff: 'პერსონალი', staffCheck: 'პერსონალი: შეშვება', logout: 'გასვლა'
 };
 
 var pin = localStorage.getItem('kh_pin') || '';
@@ -313,9 +314,33 @@ function checkIn(id){
       (x.name ? '<div class="who">' + esc(x.name) + '</div><div>' + esc(x.seat) + ' · ' + esc(x.ref) + '</div>' : '') +
       (x.status === 'used' ? '<div style="margin-top:6px">' + esc(L.cameIn) + ' ' + esc(x.at) + '</div>' : '') +
       '<div style="margin-top:10px;opacity:.85">' + esc(L.inside) + ': ' + x.inside + ' / ' + x.total + '</div>' +
-      '<div class="btns" style="margin-top:28px">' + (x.status === 'ok' ? '<button class="btn ghost" id="un" style="color:#fff;border-color:#fff">' + esc(L.undo) + '</button>' : '') +
+      (x.others && x.others.length ? '<div class="group"><div>' + esc(L.inGroup) + ' <b>' + x.others.length + ' ' + esc(L.tickets) + '</b> · ' + esc(L.notYet) + '</div>' +
+        '<button class="btn main" id="all" style="margin-top:10px">👥 ' + esc(L.letAll) + ' (+' + x.others.length + ')</button></div>' : '') +
+      '<div class="btns" style="margin-top:22px">' + (x.status === 'ok' ? '<button class="btn ghost" id="un" style="color:#fff;border-color:#fff">' + esc(L.undo) + '</button>' : '') +
       '<button class="btn main" id="nx">' + esc(L.next) + '</button></div>';
     if ($('un')) $('un').onclick = function(){ call('apiUndo', x.id, pin).then(function(){ r.classList.add('hide'); toast(L.undo + ' ✓'); if (tab === 'door') renderDoor(); }); };
+    $('nx').onclick = function(){ r.classList.add('hide'); if (tab === 'door') renderDoor(); };
+    if ($('all')) $('all').onclick = function(){ checkInOrder(x); };
+  }, function(){ r.classList.add('hide'); });
+}
+
+/* One tap lets in everyone left on the order (2 tickets, 2 people at the door). */
+function checkInOrder(first){
+  var r = $('result');
+  r.className = 'result'; r.style.background = 'var(--forest)'; r.innerHTML = '<div class="title">…</div>';
+  call('apiCheckInOrder', first.ref, pin).then(function(x){
+    r.style.background = '';
+    var n = x.count + (first.status === 'ok' ? 1 : 0);
+    var undoIds = x.ids.concat(first.status === 'ok' ? [first.id] : []);
+    r.className = 'result ok';
+    r.innerHTML = '<div class="icon">✓</div><div class="title">' + esc(L.ok) + '</div>' +
+      '<div class="who">' + esc(first.name) + '</div><div style="font-size:26px;margin-top:6px">👥 ' + n + ' ' + esc(L.people) + '</div><div>' + esc(first.ref) + '</div>' +
+      '<div style="margin-top:10px;opacity:.85">' + esc(L.inside) + ': ' + x.inside + ' / ' + x.total + '</div>' +
+      '<div class="btns" style="margin-top:28px"><button class="btn ghost" id="un" style="color:#fff;border-color:#fff">' + esc(L.undo) + '</button>' +
+      '<button class="btn main" id="nx">' + esc(L.next) + '</button></div>';
+    $('un').onclick = function(){
+      Promise.all(undoIds.map(function(id){ return call('apiUndo', id, pin); })).then(function(){ r.classList.add('hide'); toast(L.undo + ' ✓'); if (tab === 'door') renderDoor(); });
+    };
     $('nx').onclick = function(){ r.classList.add('hide'); if (tab === 'door') renderDoor(); };
   }, function(){ r.classList.add('hide'); });
 }
