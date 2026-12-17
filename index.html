@@ -85,25 +85,30 @@ function post(body){
     .then(function(x){ if (!x.ok) throw new Error(x.error || 'error'); return x.data; });
 }
 
-/* Staff-app labels (Georgian first). Drafts: the Copywriter checks these (S1). */
+/* Staff-app labels (Georgian first). Copywriter S1/S2, approved by Rony 2026-12-17. Informal "შენ". */
 var L = {
-  pinTitle: 'შესვლა · Staff', pinHint: 'შეიყვანეთ PIN', enter: 'შესვლა',
+  pinTitle: 'შესვლა · Staff', pinHint: 'შეიყვანე PIN', enter: 'შესვლა',
   tabPay: 'გადახდები', tabSell: 'გაყიდვა', tabDoor: 'შესასვლელი', tabCount: 'სტატისტიკა',
-  dmTitle: 'პასუხი DM-ზე', dmHint: 'დააკოპირეთ და ჩასვით ჩატში', copy: 'კოპირება', copied: 'დაკოპირდა ✓', share: 'გაზიარება',
+  dmTitle: 'პასუხი DM-ზე', dmHint: 'დააკოპირე და ჩასვი ჩატში', copy: 'კოპირება', copied: 'დაკოპირდა ✓', share: 'გაზიარება',
   waitTitle: 'ელოდება გადახდას', waitEmpty: 'ახლა არავინ ელოდება 🙌', code: 'კოდი',
   paid: 'თანხა მოვიდა ✓', waPay: 'WhatsApp', cancel: 'გაუქმება', reminded: 'შეხსენება გაეგზავნა', noSeats: 'ადგილები აღარ არის',
-  confirmPaid: 'ნამდვილად მოვიდა თანხა?', confirmPaidHint: 'შეამოწმეთ ბანკის აპლიკაციაში კოდი და თანხა.', yes: 'დიახ, გაგზავნე ბილეთები', no: 'არა',
+  confirmPaid: 'ნამდვილად მოვიდა თანხა?', confirmPaidHint: 'შეამოწმე ბანკის აპლიკაციაში კოდი და თანხა.', yes: 'დიახ, გაგზავნე ბილეთები', no: 'არა',
   confirmCancel: 'გავაუქმოთ ეს ჯავშანი?', yesCancel: 'დიახ, გაუქმება',
   sentTitle: 'ბოლოს გაგზავნილი', waTix: 'ბილეთები WhatsApp-ით', resend: 'ელფოსტით ხელახლა', open: 'ბილეთები', noEmail: 'ელფოსტა არ აქვს',
   sellTitle: 'პირდაპირი გაყიდვა', sellHint: 'ნაღდი ფული ან მეგობარი: ბილეთები მაშინვე შეიქმნება.',
   name: 'სახელი', phone: 'WhatsApp ნომერი', email: 'ელფოსტა (არასავალდებულო)', qty: 'ბილეთები', total: 'ჯამი',
   makeTix: 'ბილეთების შექმნა', made: 'ბილეთები მზადაა ✓', sendWa: 'WhatsApp-ით გაგზავნა', copyLink: 'ლინკის კოპირება', another: 'ახალი გაყიდვა',
-  doorTitle: 'შესასვლელი', doorHow: 'გახსენით ტელეფონის კამერა, მიმართეთ QR-ს და დააჭირეთ ლინკს. შედეგი აქ გამოჩნდება.',
+  doorTitle: 'შესასვლელი', doorHow: 'გახსენი ტელეფონის კამერა, მიმართე QR-ს და დააჭირე ლინკს. შედეგი აქ გამოჩნდება.',
   search: 'ძებნა: სახელი, ტელეფონი ან კოდი', letIn: 'შეშვება', inside: 'შიგნით',
-  ok: 'მობრძანდით!', used: 'უკვე გამოყენებულია', invalid: 'ბილეთი არ მოიძებნა', cameIn: 'შემოვიდა', undo: 'გაუქმება', next: 'შემდეგი',
-  countTitle: 'სტატისტიკა', sold: 'გაყიდული', left: 'დარჩა', waiting: 'ელოდება გადახდას', money: 'შემოსული', of: '-დან',
-  refresh: 'განახლება', loading: 'იტვირთება…', wrongPin: 'PIN არასწორია', locked: 'ძალიან ბევრი მცდელობა. სცადეთ 10 წუთში.', err: 'შეცდომა: ',
-  letAll: 'შეუშვი ყველა', inGroup: 'ამ შეკვეთაში კიდევ', notYet: 'ჯერ არ შემოსულა', people: 'ადამიანი', tickets: 'ბილეთი', staff: 'პერსონალი', staffCheck: 'პერსონალი: შეშვება', logout: 'გასვლა'
+  ok: 'მობრძანდით!', used: 'უკვე გამოყენებულია', invalid: 'ბილეთი არ მოიძებნა', cameIn: 'შემოვიდა', undo: 'უკან დაბრუნება', next: 'შემდეგი',
+  countTitle: 'სტატისტიკა', sold: 'გაყიდული', left: 'დარჩა', waiting: 'ელოდება გადახდას', money: 'შემოსული თანხა', of: '-დან',
+  refresh: 'განახლება', loading: 'იტვირთება…', wrongPin: 'PIN არასწორია', locked: 'ძალიან ბევრი მცდელობა. სცადე 10 წუთში.', err: 'შეცდომა: ',
+  letAll: 'შეუშვი ყველა', inGroup: 'ამ შეკვეთაში კიდევ', notYet: 'ჯერ არ შემოსულა', people: 'ადამიანი', tickets: 'ბილეთი', staff: 'პერსონალი', staffCheck: 'პერსონალი: შეშვება', logout: 'გასვლა',
+  howTitle: 'როგორ მუშაობს',
+  how: ['<b>1. DM-ზე პასუხი:</b> „პასუხი DM-ზე“ → „კოპირება“ → ჩასვი ჩატში.',
+    '<b>2. თანხა მოვიდა:</b> ბანკის აპლიკაციაში ნახე კოდი (K-…) და თანხა → დააჭირე „თანხა მოვიდა ✓“. ბილეთები თავისით წავა.',
+    '<b>3. შესასვლელთან:</b> „შესასვლელი“ → ტელეფონის კამერით დაასკანერე QR. „მობრძანდით!“ = შეუშვი. QR არ აქვს? მოძებნე სახელით.',
+    'ნაღდი ფული ან მეგობარი? „გაყიდვა“ → ბილეთები მაშინვე შეიქმნება.']
 };
 
 var pin = localStorage.getItem('kh_pin') || '';
@@ -202,6 +207,8 @@ function load(){ return call('apiDashboard', pin).then(function(d){ D = d; retur
 
 function renderPay(){
   var h = '';
+  h += '<details class="card"><summary class="strong" style="cursor:pointer">ℹ️ ' + esc(L.howTitle) + '</summary>' +
+       L.how.map(function(x){ return '<p class="small" style="margin:10px 0 0">' + x + '</p>'; }).join('') + '</details>';
   h += '<div class="card"><div class="strong">' + esc(L.dmTitle) + '</div><div class="muted small">' + esc(L.dmHint) + '</div>' +
        '<div class="btns"><button class="btn main small" id="cpDm">' + esc(L.copy) + '</button><button class="btn ghost small" id="shDm">' + esc(L.share) + '</button></div></div>';
   h += '<h2>' + esc(L.waitTitle) + (D.waiting.length ? ' (' + D.waiting.length + ')' : '') + '</h2>';
