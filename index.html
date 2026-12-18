@@ -89,7 +89,7 @@ function post(body){
 var L = {
   pinTitle: 'შესვლა · Staff', pinHint: 'შეიყვანე PIN', enter: 'შესვლა',
   tabPay: 'გადახდები', tabSell: 'გაყიდვა', tabDoor: 'შესასვლელი', tabCount: 'სტატისტიკა',
-  dmTitle: 'პასუხი DM-ზე', dmHint: 'დააკოპირე და ჩასვი ჩატში', copy: 'კოპირება', copied: 'დაკოპირდა ✓', share: 'გაზიარება',
+  dmTitle: 'პასუხი DM-ზე', dmHint: 'დააკოპირე და ჩასვი ჩატში', copyKa: 'კოპირება ქართულად', copyEn: 'Copy in English', copied: 'დაკოპირდა ✓', share: 'გაზიარება',
   waitTitle: 'ელოდება გადახდას', waitEmpty: 'ახლა არავინ ელოდება 🙌', code: 'კოდი',
   paid: 'თანხა მოვიდა ✓', waPay: 'WhatsApp', cancel: 'გაუქმება', reminded: 'შეხსენება გაეგზავნა', noSeats: 'ადგილები აღარ არის',
   confirmPaid: 'ნამდვილად მოვიდა თანხა?', confirmPaidHint: 'შეამოწმე ბანკის აპლიკაციაში კოდი და თანხა.', yes: 'დიახ, გაგზავნე ბილეთები', no: 'არა',
@@ -105,7 +105,7 @@ var L = {
   refresh: 'განახლება', loading: 'იტვირთება…', wrongPin: 'PIN არასწორია', locked: 'ძალიან ბევრი მცდელობა. სცადე 10 წუთში.', err: 'შეცდომა: ',
   letAll: 'შეუშვი ყველა', inGroup: 'ამ შეკვეთაში კიდევ', notYet: 'ჯერ არ შემოსულა', people: 'ადამიანი', tickets: 'ბილეთი', staff: 'პერსონალი', staffCheck: 'პერსონალი: შეშვება', logout: 'გასვლა',
   howTitle: 'როგორ მუშაობს',
-  how: ['<b>1. DM-ზე პასუხი:</b> „პასუხი DM-ზე“ → „კოპირება“ → ჩასვი ჩატში.',
+  how: ['<b>1. DM-ზე პასუხი:</b> „პასუხი DM-ზე“ → „კოპირება ქართულად“ ან „Copy in English“ → ჩასვი ჩატში.',
     '<b>2. თანხა მოვიდა:</b> ბანკის აპლიკაციაში ნახე კოდი (K-…) და თანხა → დააჭირე „თანხა მოვიდა ✓“. ბილეთები თავისით წავა.',
     '<b>3. შესასვლელთან:</b> „შესასვლელი“ → ტელეფონის კამერით დაასკანერე QR. „მობრძანდით!“ = შეუშვი. QR არ აქვს? მოძებნე სახელით.',
     'ნაღდი ფული ან მეგობარი? „გაყიდვა“ → ბილეთები მაშინვე შეიქმნება.']
@@ -133,6 +133,13 @@ function copy(text, btn){
   else { fallbackCopy(text); done(); }
 }
 function fallbackCopy(text){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
+/* The script sends "Georgian, blank line, English". Georgian ends at the last paragraph with Georgian letters. */
+function splitLang(text){
+  var p = String(text || '').split(/\n\s*\n/), last = -1;
+  p.forEach(function(x, i){ if (/[\u10A0-\u10FF]/.test(x)) last = i; });
+  var ka = p.slice(0, last + 1).join('\n\n').trim(), en = p.slice(last + 1).join('\n\n').trim();
+  return { ka: ka || en, en: en || ka };
+}
 function share(text){ if (navigator.share) navigator.share({ text: text }).catch(function(){}); else copy(text); }
 function ask(title, hint, yesLabel, onYes, danger){
   $('sheet').innerHTML = '<h2 style="margin-top:0">' + esc(title) + '</h2>' + (hint ? '<p class="muted">' + esc(hint) + '</p>' : '') +
@@ -210,7 +217,8 @@ function renderPay(){
   h += '<details class="card"><summary class="strong" style="cursor:pointer">ℹ️ ' + esc(L.howTitle) + '</summary>' +
        L.how.map(function(x){ return '<p class="small" style="margin:10px 0 0">' + x + '</p>'; }).join('') + '</details>';
   h += '<div class="card"><div class="strong">' + esc(L.dmTitle) + '</div><div class="muted small">' + esc(L.dmHint) + '</div>' +
-       '<div class="btns"><button class="btn main small" id="cpDm">' + esc(L.copy) + '</button><button class="btn ghost small" id="shDm">' + esc(L.share) + '</button></div></div>';
+       '<div class="btns"><button class="btn main small" id="cpDmKa">' + esc(L.copyKa) + '</button><button class="btn main small" id="cpDmEn">' + esc(L.copyEn) + '</button></div>' +
+       '<div class="btns"><button class="btn ghost small" id="shDm">' + esc(L.share) + '</button></div></div>';
   h += '<h2>' + esc(L.waitTitle) + (D.waiting.length ? ' (' + D.waiting.length + ')' : '') + '</h2>';
   if (!D.waiting.length) h += '<p class="muted">' + esc(L.waitEmpty) + '</p>';
   D.waiting.forEach(function(w, i){
@@ -232,7 +240,8 @@ function renderPay(){
   });
   h += '<button class="btn ghost" id="rf" style="margin-top:10px">' + esc(L.refresh) + '</button>';
   $('main').innerHTML = h;
-  $('cpDm').onclick = function(){ copy(D.dmReply, this); };
+  $('cpDmKa').onclick = function(){ copy(splitLang(D.dmReply).ka, this); };
+  $('cpDmEn').onclick = function(){ copy(splitLang(D.dmReply).en, this); };
   $('shDm').onclick = function(){ share(D.dmReply); };
   $('rf').onclick = function(){ go('pay'); };
   bind('[data-paid]', function(b){
